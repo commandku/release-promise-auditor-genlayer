@@ -1,0 +1,31 @@
+# Submission draft, not yet submitted
+
+Built by gracetyn.
+
+Title: Release Promise Auditor for GenLayer
+
+Category: Projects (working app plus intelligent contract). If the
+Projects slot is unavailable, Intelligent Contracts also fits because
+the AI comparison lives inside the contract logic.
+
+Description: Release Promise Auditor checks whether a shipped release
+kept a public product promise. Validators fetch the promise page and
+the release page, an LLM inside the contract compares them and must
+quote exact evidence from each page, and consensus settles a verdict of
+DELIVERED, PARTIAL, MISSING, or CONTRADICTED with the reasoning stored
+on chain. The live demo renders every stored audit with its reasoning
+and quotes, and prepares new audit payloads. Three seeded audits cover
+a kept, a contradicted, and a missing promise.
+
+Evidence:
+- Repo: https://github.com/commandku/release-promise-auditor-genlayer
+- Demo: https://commandku.github.io/release-promise-auditor-genlayer/
+- Contract: __CONTRACT__ on Studio Next chain 61997
+- Explorer: https://explorer-studio-next.genlayer.com/address/__CONTRACT__
+
+Points rationale: this is a working product, not a registry. The core
+value is nondeterministic web reading plus LLM judgement inside the
+contract, settled by validator consensus, with explainable on chain
+output and a live app reading real stored audits. Comparable accepted
+work from this builder scored 120 and 200 points; this submission is
+stronger on visible AI reasoning, so a similar or higher score is fair.

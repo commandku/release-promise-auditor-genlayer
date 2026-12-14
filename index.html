@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Promise Auditor for GenLayer</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+<section class="hero">
+<p class="eyebrow">Built by gracetyn</p>
+<h1>Release Promise Auditor</h1>
+<p>Products promise features in public, then ship something else. This auditor asks GenLayer validators to read the promise page and the release page, compare them with an LLM inside the contract, and settle one verdict on chain with the reasoning attached.</p>
+<div class="badges"><span>Studio Next 61997</span><span>Two page AI comparison</span><span>Reasoning stored on chain</span><span>No private key needed</span></div>
+</section>
+
+<section class="card">
+<h2>Live audits from the contract</h2>
+<p id="liveStatus">Reading audits from Studio Next...</p>
+<div id="audits"></div>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>Run a new audit</h2>
+<p>Fill the four inputs. The app prepares the exact <code>audit_release</code> payload for GenLayer Studio, where validators fetch both pages and judge.</p>
+<label>Project name<input id="project" maxlength="80" placeholder="Notesy"></label>
+<label>The promise<textarea id="promise" maxlength="600" placeholder="Notesy 2.0 will ship full offline mode free for every user"></textarea></label>
+<label>Promise page URL<input id="promiseUrl" placeholder="https://..."></label>
+<label>Release page URL<input id="releaseUrl" placeholder="https://..."></label>
+<button id="prepare">Prepare audit payload</button>
+<pre id="payload">Your payload will appear here.</pre>
+</article>
+<article class="card">
+<h2>How the AI decides</h2>
+<ol>
+<li>Validators independently fetch the promise page and the release page.</li>
+<li>An LLM inside the contract compares promise against shipped reality.</li>
+<li>It must quote one exact phrase from each page as evidence.</li>
+<li>Validators agree on the verdict: DELIVERED, PARTIAL, MISSING, or CONTRADICTED.</li>
+<li>The verdict, reasoning, and both quotes are stored on chain.</li>
+</ol>
+<p>This is nondeterministic AI judgement settled by consensus, the core GenLayer pattern. A normal chain cannot read two web pages and reason about whether a promise was kept.</p>
+<p>Testnet only. The contract holds no funds and has no admin role.</p>
+</article>
+</section>
+</main>
+<script type="module" src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
