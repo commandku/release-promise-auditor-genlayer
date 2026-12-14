@@ -20,8 +20,8 @@ a kept, a contradicted, and a missing promise.
 Evidence:
 - Repo: https://github.com/commandku/release-promise-auditor-genlayer
 - Demo: https://commandku.github.io/release-promise-auditor-genlayer/
-- Contract: __CONTRACT__ on Studio Next chain 61997
-- Explorer: https://explorer-studio-next.genlayer.com/address/__CONTRACT__
+- Contract: 0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4 on Studio chain 61999
+- Explorer: https://genlayer-explorer.vercel.app/address/0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4
 
 Points rationale: this is a working product, not a registry. The core
 value is nondeterministic web reading plus LLM judgement inside the

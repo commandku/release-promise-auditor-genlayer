@@ -17,9 +17,9 @@ is ever asked for.
 
 ## Contract
 
-Studio Next chain 61997 contract `__CONTRACT__`.
+Studio chain 61999 contract `0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4`.
 
-Explorer https://explorer-studio-next.genlayer.com/address/__CONTRACT__
+Explorer https://genlayer-explorer.vercel.app/address/0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4
 
 ## Why this needs GenLayer
 
@@ -70,4 +70,4 @@ role. The web app never asks for a private key.
 
 `release_promise_auditor.py` is the intelligent contract. `index.html`,
 `assets/styles.css`, `assets/app.js`, and `assets/live.js` are the
-public app, reading `get_all_audits` live from Studio Next.
+public app, reading `get_all_audits` live from GenLayer Studio.
