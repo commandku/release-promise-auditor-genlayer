@@ -1,9 +1,8 @@
 import { createClient } from "https://esm.sh/genlayer-js@2.2.1";
-import { studioDevnet } from "https://esm.sh/genlayer-js@2.2.1/chains";
+import { studionet } from "https://esm.sh/genlayer-js@2.2.1/chains";
 
 const CONTRACT = "0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4";
-const chain = { ...studioDevnet, id: 61999, rpcUrls: { default: { http: ["https://studio.genlayer.com/api"] } } };
-const client = createClient({ chain });
+const client = createClient({ chain: studionet });
 const status = document.getElementById("liveStatus");
 const box = document.getElementById("audits");
 
