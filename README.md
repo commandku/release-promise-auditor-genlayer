@@ -17,9 +17,9 @@ is ever asked for.
 
 ## Contract
 
-Studio chain 61999 contract `0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4`.
+Studio chain 61999 contract `0xb84a32bdFBB9fE958ba8A0a44146E742bD0CF1cf`.
 
-Explorer https://genlayer-explorer.vercel.app/address/0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4
+Explorer https://genlayer-explorer.vercel.app/address/0xb84a32bdFBB9fE958ba8A0a44146E742bD0CF1cf
 
 ## Why this needs GenLayer
 

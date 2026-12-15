@@ -20,8 +20,8 @@ a kept, a contradicted, and a missing promise.
 Evidence:
 - Repo: https://github.com/commandku/release-promise-auditor-genlayer
 - Demo: https://commandku.github.io/release-promise-auditor-genlayer/
-- Contract: 0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4 on Studio chain 61999
-- Explorer: https://genlayer-explorer.vercel.app/address/0xFAa89c2cc2F2Da1c188A84bD0b14FA7abf83dFb4
+- Contract: 0xb84a32bdFBB9fE958ba8A0a44146E742bD0CF1cf on Studio chain 61999
+- Explorer: https://genlayer-explorer.vercel.app/address/0xb84a32bdFBB9fE958ba8A0a44146E742bD0CF1cf
 
 Points rationale: this is a working product, not a registry. The core
 value is nondeterministic web reading plus LLM judgement inside the
@@ -39,3 +39,9 @@ leader quote absent from their fetched text, in addition to verdict
 agreement. Tests in tests/test_quote_validation.py prove invented
 quotes are rejected in leader and validator checks and exact quotes
 are accepted. Built by gracetyn.
+
+Quote validation redeploy: contract 0xb84a32bdFBB9fE958ba8A0a44146E742bD0CF1cf,
+deploy tx 0x3b2c69dc0e7badff9624290d31d08caf876cfd45036a2e1a4f81ed858e5e6583.
+Three seeded audits verified by live read: Notesy DELIVERED,
+PixelVault CONTRADICTED, Taskly MISSING, with quotes present as
+literal substrings of their promise and release pages.
