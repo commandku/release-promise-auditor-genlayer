@@ -16,6 +16,28 @@ MAX_REASON_CHARS = 420
 VERDICTS = ("DELIVERED", "PARTIAL", "MISSING", "CONTRADICTED")
 
 
+def is_exact_quote(quote, page) -> bool:
+    """True only for a nonempty quote copied literally from page."""
+    if not isinstance(quote, str) or not isinstance(page, str):
+        return False
+    quote = quote.strip()
+    return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
+
+
+def exact_quote_or_raise(quote, page, label: str) -> str:
+    """Return the stripped quote only if it appears literally in page.
+
+    Quotes are never truncated here. Truncation could turn a valid
+    quote into text that no longer proves the stored evidence.
+    """
+    if not is_exact_quote(quote, page):
+        raise gl.vm.UserError(
+            "llm " + label + " must be a nonempty literal substring "
+            "of the fetched page and at most 240 characters"
+        )
+    return quote.strip()
+
+
 class ReleasePromiseAuditor(gl.contract.Contract):
     """Audit whether a shipped release kept a public product promise.
 
@@ -89,7 +111,7 @@ Rules:
 5. PARTIAL: part of the promise shipped, or it shipped with clear limits.
 6. MISSING: the release page is silent about the promised thing.
 7. CONTRADICTED: the release page says the opposite, delays it, or removes it.
-8. Quote short exact phrases from each page as evidence. Never invent quotes.
+8. Quote short exact phrases from each page as evidence. Never invent quotes. Each quote must be copied character for character from its page and be at most 240 characters.
 9. Reasoning must compare promise against release in plain words.
 
 Project:
@@ -128,11 +150,13 @@ Reply as JSON with exactly these keys:
                 if not isinstance(value, str) or len(value.strip()) == 0:
                     raise gl.vm.UserError("llm " + label + " is empty")
 
+            promise_quote = exact_quote_or_raise(promise_quote, promise_page, "promise_quote")
+            release_quote = exact_quote_or_raise(release_quote, release_page, "release_quote")
             return {
                 "verdict": verdict,
                 "reasoning": reasoning.strip()[:MAX_REASON_CHARS],
-                "promise_quote": promise_quote.strip()[:MAX_QUOTE_CHARS],
-                "release_quote": release_quote.strip()[:MAX_QUOTE_CHARS],
+                "promise_quote": promise_quote,
+                "release_quote": release_quote,
             }
 
         def validator_fn(leader_result) -> bool:
@@ -142,6 +166,15 @@ Reply as JSON with exactly these keys:
             if not isinstance(leader_data, dict):
                 return False
             if leader_data.get("verdict") not in VERDICTS:
+                return False
+            try:
+                validator_promise_page = fetch(promise_url, "promise")
+                validator_release_page = fetch(release_url, "release")
+                if not is_exact_quote(leader_data.get("promise_quote"), validator_promise_page):
+                    return False
+                if not is_exact_quote(leader_data.get("release_quote"), validator_release_page):
+                    return False
+            except Exception:
                 return False
             try:
                 own_data = leader_fn()

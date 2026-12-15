@@ -29,3 +29,14 @@ ignore-instructions rule against prompt injection.
 
 get_count, get_latest, get_audit(id), get_all_audits. The demo uses
 get_all_audits so every seeded and future audit renders with reasoning.
+
+## Quote validation guardrail
+
+The leader validates each quote after stripping whitespace: nonempty,
+at most 240 characters, never truncated, and present as a literal
+substring of the exact page text it fetched. Validators do not trust
+the leader quotes. Each validator independently fetches the
+promise and release pages and checks promise_quote and release_quote against its own fetched text before
+applying the existing verdict agreement check. A quote absent from
+the corresponding fetched page makes the validator return false, so
+unsupported quotes cannot reach storage as exact evidence.
